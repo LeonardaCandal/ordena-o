@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise Prática de Algoritmos de Ordenação | Multivix</title>
+  <meta name="description" content="Relatório e análise prática comparando Selection Sort, Insertion Sort e Bubble Sort em linguagem C.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <header class="paper-header">
+    <div class="header-inner">
+      <div class="institution-meta">
+        <span class="inst-name">Faculdade Multivix Cachoeiro de Itapemirim</span>
+        <span class="inst-sub">Curso de Sistemas de Informação &bull; Estrutura de Dados I</span>
+      </div>
+      <div class="header-actions">
+        <button onclick="window.print()" class="btn-print" title="Imprimir ou salvar versão PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <article class="paper-container">
+
+    <!-- Cabeçalho do Artigo / Relatório Científico -->
+    <header class="article-title-block">
+      <h1 class="article-title">Avaliação Prática de Desempenho dos Algoritmos de Ordenação em Linguagem C</h1>
+      <!-- Faixa de Parâmetros de Pesquisa -->
+      <div class="benchmark-parameters-bar">
+        <div class="param-cell">
+          <span class="param-label">Algoritmos Avaliados</span>
+          <span class="param-val">Selection, Insertion, Bubble</span>
+        </div>
+        <div class="param-cell">
+          <span class="param-label">Escala de Elementos (N)</span>
+          <span class="param-val">100 a 1.000.000</span>
+        </div>
+        <div class="param-cell">
+          <span class="param-label">Cenários de Inicialização</span>
+          <span class="param-val">Aleatório, Crescente, Decrescente</span>
+        </div>
+        <div class="param-cell">
+          <span class="param-label">Compilador & Medição</span>
+          <span class="param-val">GCC 6.3.0 &bull; clock() (ms)</span>
+        </div>
+      </div>
+    </header>
+
+    <hr class="editorial-divider">
+
+    <!-- Seção 1: Registros de Execução no Terminal C -->
+    <section class="paper-section" id="testes-executados">
+      <div class="section-heading">
+        <span class="section-num">1.</span>
+        <div>
+          <h2 class="section-title">Registros de Execução no Terminal (Ambiente C)</h2>
+          <p class="section-desc">Saída gerada pelo programa <code>main.c</code> na biblioteca <code>sort.h</code>.</p>
+        </div>
+      </div>
+
+      <!-- Barra de Controle Técnico -->
+      <div class="console-controls-bar">
+        <div class="selector-field">
+          <span class="field-title">Arranjo Inicial:</span>
+          <div class="control-pills" id="testScenarioTabs">
+            <button class="pill-btn active" data-scenario="aleatorio">Aleatório</button>
+            <button class="pill-btn" data-scenario="crescente">Crescente</button>
+            <button class="pill-btn" data-scenario="decrescente">Decrescente</button>
+          </div>
+        </div>
+
+        <div class="selector-field">
+          <span class="field-title">Dimensão do Vetor (N):</span>
+          <div class="control-pills" id="testSizePills">
+            <button class="pill-btn" data-size="100">100</button>
+            <button class="pill-btn" data-size="1000">1.000</button>
+            <button class="pill-btn" data-size="10000">10.000</button>
+            <button class="pill-btn active" data-size="100000">100.000</button>
+            <button class="pill-btn" data-size="1000000">1.000.000</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout do Terminal Autêntico (Console Real Windows/GCC) -->
+      <div class="console-display-grid">
+        <div class="terminal-shell">
+          <div class="shell-header">
+            <span class="shell-prompt-tag">&gt;_ MinGW GCC / main.exe</span>
+            <button id="btnCopyTerminal" class="btn-copy-raw" title="Copiar saída textual do console">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copyTermLabel">Copiar</span>
+            </button>
+          </div>
+          <pre class="shell-body" id="terminalOutput">Comparacao de algoritmos de ordenacao
+1 - Teste unico (escolher tipo e tamanho)
+0 - Sair
+Opcao: 1
+Tipo do vetor (1-aleatorio, 2-crescente, 3-decrescente): 1
+Tamanho (100, 1000, 10000, 100000, 1000000): 100000
+Numero de repeticoes (para media): 3
+
+Vetor aleatorio, N = 100000, media de 3 execucao(oes):
+selection sort 3845.333 ms
+insertion sort 2542.000 ms
+bubble sort 17511.667 ms</pre>
+        </div>
+
+        <!-- Painel Técnico das Medições daquele Teste -->
+        <div class="test-results-panel">
+          <div class="test-row-item" id="cardSelection">
+            <div class="algo-identity">
+              <span class="bullet bullet-selection"></span>
+              <strong>Selection Sort</strong>
+            </div>
+            <div class="algo-timing">
+              <span class="time-main" id="cardSelTime">3845.333 ms</span>
+              <span class="time-sub" id="cardSelHum">~3,85 s</span>
+            </div>
+          </div>
+
+          <div class="test-row-item best" id="cardInsertion">
+            <div class="algo-identity">
+              <span class="bullet bullet-insertion"></span>
+              <strong>Insertion Sort</strong>
+            </div>
+            <div class="algo-timing">
+              <span class="time-main" id="cardInsTime">2542.000 ms</span>
+              <span class="time-sub" id="cardInsHum">~2,54 s</span>
+            </div>
+          </div>
+
+          <div class="test-row-item" id="cardBubble">
+            <div class="algo-identity">
+              <span class="bullet bullet-bubble"></span>
+              <strong>Bubble Sort</strong>
+            </div>
+            <div class="algo-timing">
+              <span class="time-main" id="cardBubTime">17511.667 ms</span>
+              <span class="time-sub" id="cardBubHum">~17,51 s</span>
+            </div>
+          </div>
+
+          <div class="test-observation-box">
+            <span class="obs-title" id="summaryRepsLabel">Média de 3 execuções</span>
+            <p id="testSummaryText" class="obs-text">Para <strong>N = 100.000 (Aleatório)</strong>, o <strong>Insertion Sort</strong> foi o mais veloz (2.542 ms), superando o Bubble Sort por um fator de <strong>6,9x</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider">
+
+    <!-- Seção 2: Gráfico e Relação Tamanho x Tempo -->
+    <section class="paper-section" id="resultados">
+      <div class="section-heading">
+        <span class="section-num">2.</span>
+        <div>
+          <h2 class="section-title">Análise Comparativa: Relação Tamanho × Tempo</h2>
+          <p class="section-desc">Evolução assintótica dos tempos médios de ordenação em função do número de elementos.</p>
+        </div>
+      </div>
+
+      <!-- Barra de Controle do Gráfico -->
+      <div class="chart-header-bar">
+        <div class="chart-scenario-group">
+          <span class="control-label">Cenário:</span>
+          <div class="control-pills" id="chartScenarioTabs">
+            <button class="pill-btn active" data-scenario="aleatorio">Aleatório</button>
+            <button class="pill-btn" data-scenario="crescente">Crescente</button>
+            <button class="pill-btn" data-scenario="decrescente">Decrescente</button>
+          </div>
+        </div>
+
+        <div class="scale-switcher">
+          <span class="scale-label">Escala do eixo:</span>
+          <button id="btnScaleLog" class="scale-btn active" data-scale="logarithmic">Logarítmica</button>
+          <button id="btnScaleLinear" class="scale-btn" data-scale="linear">Linear O(N²)</button>
+        </div>
+      </div>
+
+      <div class="chart-context-subbar">
+        <div class="context-desc">
+          Exibindo curvas de tempo para: <strong id="currentScenarioTitle">Vetor Aleatório</strong>
+        </div>
+        <span class="sample-tag" id="currentScenarioBadge">Média de até 1.000 repetições</span>
+      </div>
+
+      <!-- Container do Gráfico -->
+      <div class="chart-canvas-area">
+        <canvas id="performanceChart" height="340"></canvas>
+      </div>
+
+      <!-- Legenda Científica -->
+      <div class="scientific-legend">
+        <div class="leg-entry"><span class="leg-line line-selection"></span> Selection Sort &bull; <em>O(N²) em todos os casos</em></div>
+        <div class="leg-entry"><span class="leg-line line-insertion"></span> Insertion Sort &bull; <em>Menor tempo medido no aleatório</em></div>
+        <div class="leg-entry"><span class="leg-line line-bubble"></span> Bubble Sort &bull; <em>Com verificação de parada antecipada</em></div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider">
+
+    <!-- Seção 3: Tabela Oficial de Medições (Formato Científico Booktabs) -->
+    <section class="paper-section">
+      <div class="section-heading">
+        <span class="section-num">3.</span>
+        <div>
+          <h2 class="section-title">Tabela Geral de Resultados Práticos</h2>
+          <p class="section-desc">Tempos médios coletados via <code>clock()</code> (em milissegundos) com indicação do algoritmo de melhor desempenho para cada dimensão.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll-container">
+        <table class="booktabs-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th class="col-n">Tamanho (N)</th>
+              <th class="col-reps">Amostragem</th>
+              <th class="col-time">Selection Sort</th>
+              <th class="col-time">Insertion Sort</th>
+              <th class="col-time">Bubble Sort</th>
+              <th class="col-best">Menor Tempo</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td class="col-n">100</td>
+              <td class="col-reps">1.000 repetições</td>
+              <td class="col-time"><code>0,013 ms</code><span class="sub-t">&lt; 1 ms</span></td>
+              <td class="col-time best-cell"><code>0,005 ms</code><span class="sub-t">&lt; 1 ms</span></td>
+              <td class="col-time"><code>0,020 ms</code><span class="sub-t">&lt; 1 ms</span></td>
+              <td class="col-best"><span class="cell-winner">Insertion Sort</span></td>
+            </tr>
+            <tr>
+              <td class="col-n">1.000</td>
+              <td class="col-reps">100 repetições</td>
+              <td class="col-time"><code>0,470 ms</code><span class="sub-t">&lt; 1 ms</span></td>
+              <td class="col-time best-cell"><code>0,310 ms</code><span class="sub-t">&lt; 1 ms</span></td>
+              <td class="col-time"><code>0,980 ms</code><span class="sub-t">&lt; 1 ms</span></td>
+              <td class="col-best"><span class="cell-winner">Insertion Sort</span></td>
+            </tr>
+            <tr>
+              <td class="col-n">10.000</td>
+              <td class="col-reps">10 repetições</td>
+              <td class="col-time"><code>37,8 ms</code><span class="sub-t">37,8 ms</span></td>
+              <td class="col-time best-cell"><code>23,8 ms</code><span class="sub-t">23,8 ms</span></td>
+              <td class="col-time"><code>89,1 ms</code><span class="sub-t">89,1 ms</span></td>
+              <td class="col-best"><span class="cell-winner">Insertion Sort</span></td>
+            </tr>
+            <tr>
+              <td class="col-n">100.000</td>
+              <td class="col-reps">3 repetições</td>
+              <td class="col-time"><code>3.845,333 ms</code><span class="sub-t">~3,85 s</span></td>
+              <td class="col-time best-cell"><code>2.542,000 ms</code><span class="sub-t">~2,54 s</span></td>
+              <td class="col-time"><code>17.511,667 ms</code><span class="sub-t">~17,51 s</span></td>
+              <td class="col-best"><span class="cell-winner">Insertion Sort</span></td>
+            </tr>
+            <tr>
+              <td class="col-n">1.000.000</td>
+              <td class="col-reps">1 repetição</td>
+              <td class="col-time"><code>473.322 ms</code><span class="sub-t">~7,9 min</span></td>
+              <td class="col-time best-cell"><code>452.656 ms</code><span class="sub-t">~7,5 min</span></td>
+              <td class="col-time"><code>3.548.343 ms</code><span class="sub-t">~59,1 min</span></td>
+              <td class="col-best"><span class="cell-winner">Insertion Sort</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="editorial-divider">
+
+    <!-- Seção 4: Comparador Direto por Escala N -->
+    <section class="paper-section">
+      <div class="section-heading">
+        <span class="section-num">4.</span>
+        <div>
+          <h2 class="section-title">Análise de Proporção Relativa por Dimensão</h2>
+          <p class="section-desc">Comparação direta da razão de tempo entre os três algoritmos sob o mesmo tamanho amostral.</p>
+        </div>
+      </div>
+
+      <div class="scale-bar-picker" id="sizeSelectorPills">
+        <span class="picker-label">Selecione N:</span>
+        <button class="pill-btn" data-size="100">100</button>
+        <button class="pill-btn" data-size="1000">1.000</button>
+        <button class="pill-btn" data-size="10000">10.000</button>
+        <button class="pill-btn active" data-size="100000">100.000</button>
+        <button class="pill-btn" data-size="1000000">1.000.000</button>
+      </div>
+
+      <div class="proportional-bars-wrapper" id="comparisonBarsContainer">
+        <div class="bar-row">
+          <div class="bar-algo-info"><span class="bar-algo-name">Insertion Sort</span></div>
+          <div class="bar-track"><div class="bar-fill fill-insertion" style="width: 14.5%;"></div></div>
+          <div class="bar-time-display"><span>2.542,000 ms</span><small>~2,54 s</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-algo-info"><span class="bar-algo-name">Selection Sort</span></div>
+          <div class="bar-track"><div class="bar-fill fill-selection" style="width: 22.0%;"></div></div>
+          <div class="bar-time-display"><span>3.845,333 ms</span><small>~3,85 s</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-algo-info"><span class="bar-algo-name">Bubble Sort</span></div>
+          <div class="bar-track"><div class="bar-fill fill-bubble" style="width: 100%;"></div></div>
+          <div class="bar-time-display"><span>17.511,667 ms</span><small>~17,51 s</small></div>
+        </div>
+      </div>
+
+      <div class="analytical-note" id="sizeInsightBox">
+        Em <strong>N = 100.000</strong>, o <strong>Insertion Sort</strong> (2.542,000 ms) foi <strong>1,5x mais veloz</strong> que o Selection e <strong>6,9x mais veloz</strong> que o Bubble Sort.
+      </div>
+    </section>
+
+    <hr class="editorial-divider">
+
+    <!-- Seção 5: Fundamentação Teórica vs. Resultados Práticos -->
+    <section class="paper-section">
+      <div class="section-heading">
+        <span class="section-num">5.</span>
+        <div>
+          <h2 class="section-title">Estudo Assintótico e Observações Práticas</h2>
+          <p class="section-desc">Confronto entre a complexidade teórica (notação Big-O) e os dados medidos em laboratório.</p>
+        </div>
+      </div>
+
+      <div class="split-theory-layout">
+        <!-- Tabela de Complexidade Teórica -->
+        <div class="theory-column">
+          <h3 class="subsection-title">Complexidade Teórica dos Procedimentos</h3>
+          <table class="booktabs-table mini-table">
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Melhor</th>
+                <th>Médio</th>
+                <th>Pior</th>
+                <th>Espaço</th>
+                <th>Estável</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Selection Sort</strong></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(1)</code></td>
+                <td>Não</td>
+              </tr>
+              <tr>
+                <td><strong>Insertion Sort</strong></td>
+                <td><code>O(N)</code></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(1)</code></td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td><strong>Bubble Sort</strong> <small>(c/ parada)</small></td>
+                <td><code>O(N)</code></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(N²)</code></td>
+                <td><code>O(1)</code></td>
+                <td>Sim</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Conclusões Práticas Objetivas -->
+        <div class="conclusions-column">
+          <h3 class="subsection-title">Principais Conclusões dos Testes</h3>
+          <ol class="scientific-findings-list">
+            <li>
+              <strong>Superioridade prática do Insertion Sort:</strong>
+              Superou os demais em todos os vetores aleatórios e operou em apenas <strong>2 ms</strong> para 1 milhão de itens quando o vetor já estava ordenado ($O(N)$ linear).
+            </li>
+            <li>
+              <strong>Invariabilidade estrita do Selection Sort:</strong>
+              Executa sempre $N(N-1)/2$ comparações independente da disposição inicial, mantendo tempos praticamente idênticos (~440 a ~473 segundos para 1M) nos três cenários.
+            </li>
+            <li>
+              <strong>Custo proibitivo em larga escala:</strong>
+              Em 1 milhão de elementos, a classe $O(N^2)$ torna-se inviável para processamento em tempo real, exigindo entre 7,5 minutos (Insertion) e quase 1 hora (Bubble Sort).
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider">
+
+    <!-- Seção 6: Ambiente Experimental -->
+    <section class="paper-section">
+      <div class="section-heading">
+        <span class="section-num">6.</span>
+        <div>
+          <h2 class="section-title">Ambiente de Hardware e Parâmetros de Compilação</h2>
+          <p class="section-desc">Especificações técnicas do equipamento utilizado para garantir a validade dos testes.</p>
+        </div>
+      </div>
+
+      <div class="specs-data-grid">
+        <div class="spec-cell">
+          <span class="spec-label">Processador</span>
+          <span class="spec-val">Intel® Core™ i5-12450H (12ª Geração, 2.00 GHz)</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Memória RAM</span>
+          <span class="spec-val">8 GB DDR4 (7,71 GB utilizáveis)</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Sistema Operacional</span>
+          <span class="spec-val">Windows 11 Home Single Language (64-bit)</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Compilador & Flags</span>
+          <span class="spec-val">GCC 6.3.0 (MinGW.org) &bull; <code>-g</code> (sem otimização <code>-O</code>)</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Medição de Tempo</span>
+          <span class="spec-val">Biblioteca C padrão <code>clock()</code> com resolução em milissegundos</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Condição de Isolamento</span>
+          <span class="spec-val">Execução dedicada sem processos paralelos; restauração via <code>memcpy</code></span>
+        </div>
+      </div>
+    </section>
+
+  </article>
+
+  <!-- Rodapé Acadêmico -->
+  <footer class="academic-footer">
+    <div class="footer-inner">
+      <div class="col-inst">
+        <span class="f-title">Faculdade Multivix Cachoeiro de Itapemirim</span>
+        <p>Departamento de Tecnologia da Informação &bull; Curso de Sistemas de Informação &bull; 2026</p>
+      </div>
+      <div class="col-team">
+        <span class="f-title">Equipe do Projeto</span>
+        <p>Amanda Marcarini Cezanhock &bull; Jordana Wantil Tomazeli &bull; Leonarda Candal de Carvalho</p>
+      </div>
+      <div class="col-adv">
+        <span class="f-title">Professor Orientador</span>
+        <p>Luiz Guilherme Godoy Furtado Spolador</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

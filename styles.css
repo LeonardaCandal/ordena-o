@@ -1,0 +1,914 @@
+/* ==========================================================================
+   Design Editorial Científico & Análise de Algoritmos
+   Padrão: Publicação Acadêmica Técnica (Estilo Distill / Nature / IEEE)
+   Livre de clichês de IA (sem cards flutuantes, sem sombras pesadas, sem Mac dots)
+   ========================================================================== */
+
+:root {
+  /* Paleta Editorial: Papel & Grafite */
+  --bg-page: #FBFBFA;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F4F4F3;
+  --bg-subtle-hover: #ECECEB;
+
+  /* Divisórias & Linhas Tipográficas */
+  --border-rule: #E5E5E3;
+  --border-dark: #18181B;
+
+  /* Tipografia */
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+
+  /* Cores Funcionais dos Algoritmos (Exclusivas para dados) */
+  --color-selection: #1D4ED8; /* Azul */
+  --color-selection-light: #EFF6FF;
+  --color-insertion: #047857; /* Verde */
+  --color-insertion-light: #ECFDF5;
+  --color-bubble: #B91C1C;    /* Vermelho */
+  --color-bubble-light: #FEF2F2;
+
+  /* Fontes */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Dimensões */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+}
+
+/* ==========================================================================
+   Reset & Base Editorial
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--bg-muted);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  color: #27272A;
+}
+
+/* ==========================================================================
+   Barra Superior Institucional
+   ========================================================================== */
+
+.paper-header {
+  border-bottom: 1px solid var(--border-rule);
+  background-color: var(--bg-surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.institution-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.inst-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.inst-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border: 1px solid var(--border-rule);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-print:hover {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  border-color: #D4D4D8;
+}
+
+/* ==========================================================================
+   Artigo & Corpo Principal
+   ========================================================================== */
+
+.paper-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 24px 96px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.editorial-divider {
+  border: none;
+  border-top: 1px solid var(--border-rule);
+  margin: 8px 0;
+}
+
+/* Título e Metadados do Artigo */
+.article-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-title {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: #111827;
+  max-width: 900px;
+}
+
+.article-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 860px;
+  line-height: 1.6;
+}
+
+.article-subtitle em {
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* Faixa de Autores */
+.authors-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  padding-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.author-item strong {
+  color: var(--text-primary);
+}
+
+.author-item.advisor {
+  color: var(--text-muted);
+}
+
+.author-item.advisor strong {
+  color: var(--text-primary);
+}
+
+/* Faixa de Parâmetros de Pesquisa */
+.benchmark-parameters-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--border-rule);
+  border-bottom: 1px solid var(--border-rule);
+  padding: 14px 0;
+  margin-top: 8px;
+}
+
+.param-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.param-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.param-val {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Seções e Títulos Editoriais
+   ========================================================================== */
+
+.paper-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-heading {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.section-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Seção 1: Terminal Real em C (Console Autêntico)
+   ========================================================================== */
+
+.console-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+}
+
+.selector-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.field-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.control-pills {
+  display: inline-flex;
+  gap: 4px;
+  background-color: var(--bg-muted);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.pill-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.pill-btn:hover {
+  color: var(--text-primary);
+}
+
+.pill-btn.active {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Layout do Terminal Split */
+.console-display-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Terminal Shell */
+.terminal-shell {
+  background-color: #121214;
+  border: 1px solid #27272A;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.shell-header {
+  background-color: #1C1C1F;
+  border-bottom: 1px solid #2E2E33;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shell-prompt-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #A1A1AA;
+}
+
+.btn-copy-raw {
+  background: transparent;
+  border: 1px solid #3F3F46;
+  color: #D4D4D8;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-copy-raw:hover {
+  background: #27272A;
+  color: #FFFFFF;
+}
+
+.shell-body {
+  padding: 16px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #E4E4E7;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+/* Painel de Medições do Teste */
+.test-results-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.test-row-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.test-row-item.best {
+  border-color: #A7F3D0;
+  background-color: #F8FDFB;
+}
+
+.algo-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.bullet-selection { background-color: var(--color-selection); }
+.bullet-insertion { background-color: var(--color-insertion); }
+.bullet-bubble { background-color: var(--color-bubble); }
+
+.opt-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  background-color: var(--color-insertion);
+  color: #FFFFFF;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.algo-timing {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.time-main {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.time-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.test-observation-box {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+
+.obs-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #27272A;
+  margin-bottom: 2px;
+}
+
+.obs-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Seção 2: Gráfico e Relação Tamanho x Tempo
+   ========================================================================== */
+
+.chart-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-rule);
+}
+
+.chart-scenario-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.control-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chart-context-subbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 8px 2px 4px 2px;
+}
+
+.chart-context-subbar strong {
+  color: var(--text-primary);
+}
+
+.scale-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scale-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.scale-btn {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-rule);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.scale-btn.active {
+  background: var(--text-primary);
+  color: #FFFFFF;
+  border-color: var(--text-primary);
+}
+
+.chart-canvas-area {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.scientific-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 8px 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.leg-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leg-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.line-selection { background-color: var(--color-selection); }
+.line-insertion { background-color: var(--color-insertion); }
+.line-bubble { background-color: var(--color-bubble); }
+
+/* ==========================================================================
+   Seção 3: Tabela Científica Booktabs
+   ========================================================================== */
+
+.table-scroll-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.booktabs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  border-top: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.booktabs-table th {
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-dark);
+  text-align: right;
+  background-color: var(--bg-surface);
+}
+
+.booktabs-table th.col-n,
+.booktabs-table th.col-reps {
+  text-align: left;
+}
+
+.booktabs-table th.col-best {
+  text-align: center;
+}
+
+.booktabs-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-rule);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-primary);
+}
+
+.booktabs-table td.col-n {
+  text-align: left;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.booktabs-table td.col-reps {
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.booktabs-table td.best-cell {
+  background-color: rgba(4, 120, 87, 0.04);
+  color: var(--color-insertion);
+  font-weight: 600;
+}
+
+.sub-t {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
+.col-best {
+  text-align: center;
+}
+
+.cell-winner {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-insertion);
+  background-color: var(--color-insertion-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+/* ==========================================================================
+   Seção 4: Comparador de Proporção
+   ========================================================================== */
+
+.scale-bar-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.picker-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.proportional-bars-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 140px;
+  align-items: center;
+  gap: 16px;
+}
+
+.bar-algo-info {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.bar-track {
+  height: 22px;
+  background-color: var(--bg-muted);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius-xs);
+  transition: width 0.3s ease;
+  min-width: 4px;
+}
+
+.bar-fill.fill-selection { background-color: var(--color-selection); }
+.bar-fill.fill-insertion { background-color: var(--color-insertion); }
+.bar-fill.fill-bubble { background-color: var(--color-bubble); }
+
+.bar-time-display {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.bar-time-display small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.analytical-note {
+  border-left: 3px solid var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-left-width: 3px;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Seção 5: Fundamentação Teórica vs Empírica
+   ========================================================================== */
+
+.split-theory-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+}
+
+.subsection-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.mini-table th, .mini-table td {
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.scientific-findings-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.scientific-findings-list li strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Seção 6: Ambiente Experimental
+   ========================================================================== */
+
+.specs-data-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.spec-cell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-xs);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-cell .spec-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.spec-cell .spec-val {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Rodapé Acadêmico
+   ========================================================================== */
+
+.academic-footer {
+  border-top: 2px solid var(--border-dark);
+  background-color: var(--bg-surface);
+  padding: 32px 24px;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr;
+  gap: 24px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.f-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   Responsividade
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .benchmark-parameters-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .console-display-grid {
+    grid-template-columns: 1fr;
+  }
+  .split-theory-layout {
+    grid-template-columns: 1fr;
+  }
+  .specs-data-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .article-title {
+    font-size: 1.75rem;
+  }
+  .benchmark-parameters-bar {
+    grid-template-columns: 1fr;
+  }
+  .bar-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .bar-time-display {
+    text-align: left;
+  }
+}
+
+/* Impressão / PDF */
+@media print {
+  .paper-header, .console-controls-bar, .scale-switcher, .scale-bar-picker, .btn-print {
+    display: none !important;
+  }
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+    font-size: 12pt;
+  }
+  .paper-container {
+    padding: 0;
+    max-width: 100%;
+  }
+}
